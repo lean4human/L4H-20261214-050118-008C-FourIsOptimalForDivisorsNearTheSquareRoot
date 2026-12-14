@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许 n 等于零只加至多一个见证，而删除有限个元素不改变集合的无穷性。K 取零时所有正整数都满足零个因子的最低要求。",
+      "clause": "attainability-quantifiers",
+      "conclusion": "满足存在正系数及无穷多见证这两个条件的 K 正好进入待取最大值的集合。Infinitude 约束的是整数 n 的个数。",
+      "definitions": "Lean 集合推导式的元素是自然数 K。Infinite 作用于满足点态计数下界的 n 的子类型，等价于有无穷多个彼此不同的见证 n。",
+      "dependencies": "依赖自然数有限计数和无限子类型的标准含义。自然数 n 强制转换为非负实数，实数四分之一次幂与正整数的实四次根一致。",
+      "hypotheses": "C 必须满足 0 < C，窗口宽度为 C 乘以 n 的四次根。冻结英文题面和中文题面的常数正性和固定范围均一致。",
+      "nonvacuity": "原作命题 4.2 对无界的整数参数给出不同的正整数及四个小因子差。可选一个固定系数使四属于该集合。",
+      "quantifiers": "对每个候选 K，先存在一个正实系数 C，然后窗口内至少有 K 个因子的自然数 n 的集合为无限集。C 可依赖 K，且同一 C 贯穿全部见证。",
+      "scope_and_credit": "固定正系数下的无穷性表述把原作关于突破四个小差的讨论落实为单独子问，归于 Erdős 与 Rosenfeld。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=6 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为完全平方时，下端点本身被排除。上端点恰为整数时，该整数同样被排除。非整数端点保留全部严格位于其内的整数。",
+      "clause": "strict-window-and-divisibility",
+      "conclusion": "有限集成员恰为既整除 n 又严格处于两个实数端点之间的自然数。下端点非负，故每个成员都是正因子。",
+      "definitions": "对自然数 d 和非负实端点 L、U，Nat.floor L < d 等价于 L < d，d < Nat.ceil U 等价于 d < U。筛选条件 d ∣ n 检测整数整除。",
+      "dependencies": "对应关系依赖 Mathlib 的 Nat.floor、Nat.ceil 和 Finset.Ioo。平方根与四分之一次幂只作用在非负的实数底上。",
+      "hypotheses": "实数下端点是 n 的平方根，上端点加上 C 倍实四次根。正性约束 C 及 n 的自然数类型保证两端非负。",
+      "nonvacuity": "外部构造的五个因子全部严格大于平方根且严格小于上端点。故边界严格性的选择不会令该反例家族消失。",
+      "quantifiers": "对每个给定的正系数 C 和各自的 n，逐一检测窗口中的自然数 d，要求同一个 d 满足整除以及上下端的全部条件。",
+      "scope_and_credit": "严格单侧窗口由 E887 索引和固定 Formal Conjectures 变体明确。原作的因子差描述经成对因子关系与此尺度对应。https://www.erdosproblems.com/887 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空窗口的基数为零。若窗口恰有 K 个合格因子则满足要求，若有 K 加一个也满足。完美平方根本身因严格条件不计。",
+      "clause": "distinct-divisor-count",
+      "conclusion": "同一 n 的多种分解只有在其较大因子不同才增加计数。中文所说的各有至少 K 个不同正因子与此逐个 n 的下界一致。",
+      "definitions": "Finset 由自然数元素组成并按相等去重，filter 仅保留整除项，card 得到一个自然数。关系 K ≤ card 正好表示至少 K 个不同因子。",
+      "dependencies": "依赖有限集合的基数及自然数整除判定。对一个 n 使用单个有限集合，不对重复的因子配对另行计数。",
+      "hypotheses": "窗口同时筛掉两个端点及位于平方根左侧的因子。只有满足 d ∣ n 的窗口成员进入该 n 的基数。",
+      "nonvacuity": "外部反例逐个给出五个不同的配对因子。正半边的因子和随较大因子严格增长，因此五个不同的因子和可证明成员不同。",
+      "quantifiers": "固定 C 后，对每个见证 n 分别形成其因子集合并比较基数。K 是每个 n 的因子个数下界，见证 n 的数量则另由 Infinite 控制。",
+      "scope_and_credit": "Erdős 与 Rosenfeld 的四组分解给出可达性。m-czech 的第五组由佩尔方程保证，五因子结论只需要基数下界。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=4 https://www.erdosproblems.com/forum/thread/887#post-7374",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只证明四是上界无法单独建立 IsGreatest，因为还需四属于集合。本题由原作四因子构造满足成员条件，五的可达性打破上界条件。",
+      "clause": "greatest-attainable-four",
+      "conclusion": "冻结目标固定了肯定式 P。证明 P 要同时得到四可达和全称上界。证明 ¬P 时，只需用一个大于四的可达数矛盾于上界。",
+      "definitions": "自然数子集的 IsGreatest 由成员条件及上界条件组成。四为最大的可达数正好对应这两个合取项。",
+      "dependencies": "用 Mathlib 中自然数的标准线性序及 IsGreatest 的成员与上界语义。最终比较五与四是自然数的严格关系。",
+      "hypotheses": "可达集合依照逐个 K 选择系数的定义。所有可达数的上界由固定的四给出，而题面询问这个主张是否成立。",
+      "nonvacuity": "可达集合包含四，而且可达性向下封闭。固定五的反例还显示上界条件在已有见证上会失败，而非纯形式上的模棱两可。",
+      "quantifiers": "第一项取 K 等于四证明成员资格，第二项对所有 K 断言若它有自己的正 C 和无穷见证则 K ≤ 4。两个条件一起定义最大值。",
+      "scope_and_credit": "原作最优性讨论及固定变体支持此闭合命题。编号第 1 问仍可存在一个至少为五的一致上界。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=6 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "佩尔递推用足够大的正种子，n 随 x 增长且端点严格。四与五之间的比较在自然数上完成，单个 n 的反例无法代替无穷族。",
+      "clause": "external-disproof",
+      "conclusion": "五可达与五不大于四矛盾，给出完整的 ¬wishpool_target_prop 方向。Lean4Human 正式证明受理后的对应业务结论为 disproved。",
+      "definitions": "外部 Lean 定理把五放入同一个可达集合，再对假设的 IsGreatest 应用上界分量。Target.lean 保存的是该否证所针对的肯定式。",
+      "dependencies": "ErdosLean 的固定锁文件引用肯定式的旧版 Formal Conjectures。正式站内验收须针对本题冻结目标取得对应 CI 和同次证明产物。https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/lake-manifest.json https://github.com/google-deepmind/formal-conjectures/blob/bdda9748e16d1df263db93d5241011fb399abfae/FormalConjectures/ErdosProblems/887.lean#L60-L68 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538-L558",
+      "hypotheses": "论坛构造经正整数解的递推保持佩尔关系。其固定窗口系数为 31。代码证明取固定系数 40，并将五个候选逐个验证为严格窗口内的因子。",
+      "nonvacuity": "论坛的正种子经保范递推得到无界 x。外部 Lean 证明用递增序列及 N 的单调性证明见证映射单射，明确给出无穷性。",
+      "quantifiers": "两个外部构造各给 K 等于五选择一个固定正系数。佩尔递推给出无穷多个不同 n，五个因子在每个 n 上分别构造。",
+      "scope_and_credit": "书面解答归功于 m-czech 的帖子，形式化证据归功于 ErdosLean 的固定否证声明。固定代码使用 Apache License 2.0。两项均完整否证四的最优性，并给原文编号第 1 问的潜在上界提供下限五。https://www.erdosproblems.com/forum/thread/887#post-7374 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538-L558 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/LICENSE",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "212198e8c03600f5fe30c1f75da948f96f2239031a2952571c4018b6010c9c00",
+  "repository": "lean4human/L4H-20261214-050118-008C-FourIsOptimalForDivisorsNearTheSquareRoot",
+  "reviewer_operation": "site-review-3cL2-XSo8lC23z3UNrgxNkVUYXxUFFiRelgArOWavWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "预检登记的论文摘要与本地 ErRo97.pdf 实测 SHA-256 一致，值为 642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f。期刊版为 Paul Erdős 与 Moshe Rosenfeld 的《The factor-difference set of integers》，Acta Arithmetica 79（1997），353–359，DOI 10.4064/aa-79-4-353-359。印本第 358 页命题 4.3 后写道 “We wondered whether replacing the 8 factors in Nₐ by more factors will yield examples of integers with more “small” differences.” 随后提出十二因子方案。命题 4.3 的上界针对八权重等和分组，编号第 1 问问的是可随 C 选取充分大阈值的一致上界是否存在。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=6\n\n原文以因子差提问，印本第 356 页命题 4.2 的四组分解给出了四的可达性。对 n 等于 uv 且 u 大于 v，u 减平方根严格小于 u 减 v。以 a 为构造参数，四个显式差均小于 44a²，且 n 的四次根至少为 a²，所以有固定窗口系数。反向考虑正整数 n 及窗口中的因子 d，设 t 等于 d 减平方根，则因子差等于 t 乘以一加平方根除以 d，小于 2t。两边尺度量化因此等价。四组差的公式足以给出固定系数，例如 a 等于 5 时第四个差为 1080，其四次幂大于 16⁴ 乘以 N₅，故印本的 16 倍界对这一例不成立。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=4\n\n保存的 Erdős Problems 887 索引快照标注 2026 年 4 月 10 日编辑，背景首段把四因子构造的系数写作一。对严格窗口内的因子，互异整数 d+n/d 落在长度 C² 的开区间内，C 取一时至多一个。管理引文第三条已经注明系数应依固定 Formal Conjectures 变体，该变体第 65 至 70 行明确修正此处。预检和实现回执的主声明 parts.ii 对应编号第 1 问，同一回执另列本条 rosenfeld_4。https://www.erdosproblems.com/887 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82\n\n管理回读 revision 3 的六条引文与冻结稿相符。前四条分别支撑第 358 页原问及两位作者的 1997 年来源身份、第 356 至 357 页四因子先例、索引的子问定位和勘误，以及固定变体的精确表述。第五条 written-proof 指向 m-czech 在 2026 年 7 月 6 日发布的第 7374 帖。第六条 prior-solution 指向固定 ErdosLean 否证。数论、研究论文、Erdős 问题及 open-question 分类分别对应学科、来源、集合与 1997 年原作提问的形式。后来的解答由两条解答引文承载。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=6 https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=4 https://www.erdosproblems.com/887 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82 https://www.erdosproblems.com/forum/thread/887#post-7374 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538-L558\n\n第 7374 帖的证明可从帖内核对。种子 (37,277) 经 (x,z) 映为 (15x+2z,112x+15z) 保持 z²−56x²=65，x 严格增长。x 大于七时，四个二次因子的乘积 n 严格增长。四个配对由整式分解得出，第五个配对由平方差恒等式及佩尔方程得出。各对的因子和常数项 788、212、113、−112、112 两两不同，保证大因子互异。在轨道尾部 x≥1109 时，五个因子差 y 均为正且 y≤60x²，其中 z<8x。由 n 的四次根大于 x²−49，得 d−√n < y/2+y²/(8√n) < 30x²+1800 < 31(x²−49)。这已经足以给出固定系数 31 的无穷反例族。论坛所链接的补充 PDF 返回 HTTP 403，本核对依据帖内构造和这些推导。https://www.erdosproblems.com/forum/thread/887#post-7374\n\n固定 ErdosLean 提交 5cb725981b3ad137103ef908eb6ecff9e7ed9bdf 的第 538 至 558 行给出 ErdosLean.Erdos887.erdos_887_rosenfeld_4_false。其 type_of% 取自锁定依赖 bdda9748e16d1df263db93d5241011fb399abfae，第 65 至 68 行是肯定式的 IsGreatest，其变量类型和量词与冻结 Target.lean 相合。较新的 9bc65daced6ad17f08f3fada894af359ce75c38b 第 79 至 82 行已把同名声明改写为否定式，并链接固定的证明原件。ErdosLean 同一提交的 LICENSE 是 Apache License 2.0。https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538-L558 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/lake-manifest.json https://github.com/google-deepmind/formal-conjectures/blob/bdda9748e16d1df263db93d5241011fb399abfae/FormalConjectures/ErdosProblems/887.lean#L60-L68 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/LICENSE\n\n已核对管理回读、未截断的固定 Git blob 和本地题面。冻结 Target.lean 的 SHA-256 与审核坐标相同。使用指定的 KaTeX 0.19.1 严格模式渲染解码后的实际内容。两种语言各有九处题面公式、六处假设公式，全部通过。MathML 中确认窗口的开括号和闭括号、四次根的根指数、正性、两处严格小于、整除及最大值条件中的小于等于。本站的正式解答仍待以同一仓库、PR、固定提交、必需检查及同一 run 和 attempt 的交付产物验收。本审核支持冻结题面的准入。",
+  "source_digest": "a59dff0054d36980b5204c9b0a84eb79343ddf22fd2687c58af38ddb9de0936b",
+  "target_id": "proposition"
+}
