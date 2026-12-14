@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-050118-008C-FourIsOptimalForDivisorsNearTheSquareRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "09470d68716973b648857f33971478bbfa3f76f1fe30a80217d793791f54ca68",
+      "source": {
+        "revision": "1e23f6a1bc15ea501a4db7a85924ba662adc7fe6",
+        "path": "README.md",
+        "sha256": "a527f543180e0d79ab1a6f3c16094da900e23b4944b75a7e5c00e1cede484f45",
+        "authors": [
+          "Paul Erdős",
+          "Moshe Rosenfeld"
+        ],
+        "locator": "Section 4, printed pages 356–358, Proposition 4.2 and the discussion after Proposition 4.3 on obtaining more than four small differences. See also the separate sharpness formulation in the Formal Conjectures variant rosenfeld_4.",
+        "prior_credit": "Erdős and Rosenfeld constructed infinitely many integers with four distinct positive small factor differences. In July 2026, m-czech gave a Pell family with five divisors in the strict window for the fixed coefficient 31. The linked Lean theorem establishes a five-divisor witness family with fixed coefficient 40, which refutes the assertion that four is greatest."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call a nonnegative integer $K$ attainable if there exists a real constant $C>0$ such that infinitely many positive integers $n$ have at least $K$ distinct positive divisors in the open interval $(\\sqrt n,\\sqrt n+C\\sqrt[4]{n})$. Is $4$ the greatest attainable integer? Equivalently, is $4$ attainable and does every attainable $K$ satisfy $K\\le 4$?",
+          "title": "Is Four the Optimal Divisor Count in a Fourth-Root Window Above the Square Root? (Erdős Problem 887)",
+          "value": "The formulation separates attainment of four from the upper bound on all attainable counts. This gives the Pell family a precise role as a counterexample and preserves the fixed coefficient and strict endpoints."
+        },
+        "zh": {
+          "statement": "若存在一个实常数 $C>0$，使无穷多个正整数 $n$ 在开区间 $(\\sqrt n,\\sqrt n+C\\sqrt[4]{n})$ 内各有至少 $K$ 个不同的正因子，就称非负整数 $K$ 可达。$4$ 是最大的可达整数吗？等价地，$4$ 是否可达，且每个可达的 $K$ 都满足 $K\\le 4$？",
+          "title": "平方根右侧四次根窗口内的最优因子数是四吗（Erdős 第 887 题）",
+          "value": "形式化同时刻画四的可达性和所有可达基数的上界。佩尔方程构造给出固定系数下的严格开区间反例，可以据此否证最优性。"
+        }
+      }
+    }
+  }
 }
