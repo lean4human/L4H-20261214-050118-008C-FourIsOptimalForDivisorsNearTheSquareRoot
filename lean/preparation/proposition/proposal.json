@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call a nonnegative integer $K$ attainable if there exists a real constant $C>0$ such that infinitely many positive integers $n$ have at least $K$ distinct positive divisors",
+      "id": "attainability-quantifiers",
+      "lean_fragment": "{K : ℕ | ∃ C : ℝ, 0 < C ∧\n  Infinite {n : ℕ | K ≤\n    ((Finset.Ioo\n      (Nat.floor (Real.sqrt (n : ℝ)))\n      (Nat.ceil (Real.sqrt (n : ℝ) + C * (n : ℝ) ^ ((1 : ℝ) / 4)))).filter\n      (fun d => d ∣ n)).card}}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且须满足 $d\\mid n$ 和 $\\sqrt n<d<\\sqrt n+C\\sqrt[4]{n}$。",
+      "id": "strict-window-and-divisibility",
+      "lean_fragment": "((Finset.Ioo\n      (Nat.floor (Real.sqrt (n : ℝ)))\n      (Nat.ceil (Real.sqrt (n : ℝ) + C * (n : ℝ) ^ ((1 : ℝ) / 4)))).filter\n      (fun d => d ∣ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在开区间 $(\\sqrt n,\\sqrt n+C\\sqrt[4]{n})$ 内各有至少 $K$ 个不同的正因子",
+      "id": "distinct-divisor-count",
+      "lean_fragment": "Infinite {n : ℕ | K ≤\n    ((Finset.Ioo\n      (Nat.floor (Real.sqrt (n : ℝ)))\n      (Nat.ceil (Real.sqrt (n : ℝ) + C * (n : ℝ) ^ ((1 : ℝ) / 4)))).filter\n      (fun d => d ∣ n)).card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $4$ the greatest attainable integer? Equivalently, is $4$ attainable and does every attainable $K$ satisfy $K\\le 4$?",
+      "id": "greatest-attainable-four",
+      "lean_fragment": "IsGreatest {K : ℕ | ∃ C : ℝ, 0 < C ∧\n  Infinite {n : ℕ | K ≤\n    ((Finset.Ioo\n      (Nat.floor (Real.sqrt (n : ℝ)))\n      (Nat.ceil (Real.sqrt (n : ℝ) + C * (n : ℝ) ^ ((1 : ℝ) / 4)))).filter\n      (fun d => d ∣ n)).card}} 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In July 2026, m-czech gave a Pell family with five divisors in the strict window for the fixed coefficient 31. The linked Lean theorem establishes a five-divisor witness family with fixed coefficient 40, which refutes the assertion that four is greatest.",
+      "id": "external-disproof",
+      "lean_fragment": "IsGreatest {K : ℕ | ∃ C : ℝ, 0 < C ∧\n  Infinite {n : ℕ | K ≤\n    ((Finset.Ioo\n      (Nat.floor (Real.sqrt (n : ℝ)))\n      (Nat.ceil (Real.sqrt (n : ℝ) + C * (n : ℝ) ^ ((1 : ℝ) / 4)))).filter\n      (fun d => d ∣ n)).card}} 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0b2108f6b6a8db1baa4d1aec4d81675a1726481",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both parts of the optimality claim, that four is attainable and that every attainable count is at most four. The five-divisor family refutes the second part. The separate question of whether any uniform upper bound exists remains open.",
+      "credit": "Paul Erdős and Moshe Rosenfeld gave the four-divisor construction and raised the sharpness question in their 1997 paper. In July 2026, m-czech gave a Pell construction attaining five with window coefficient thirty-one. The cited ErdosLean proof obtains the same refutation with coefficient forty.",
+      "motivation": "How many divisors can repeatedly occur just above the square root of an integer? The window is a fixed positive multiple of the fourth root. Erdős and Rosenfeld found four divisors in such a window for infinitely many integers, raising the question of whether four is optimal.",
+      "statement": "Call a nonnegative integer $K$ attainable if there exists a real constant $C>0$ such that infinitely many positive integers $n$ have at least $K$ distinct positive divisors in the open interval $(\\sqrt n,\\sqrt n+C\\sqrt[4]{n})$. Is $4$ the greatest attainable integer? Equivalently, is $4$ attainable and does every attainable $K$ satisfy $K\\le 4$?",
+      "title": "Is Four the Optimal Divisor Count in a Fourth-Root Window Above the Square Root? (Erdős Problem 887)"
+    },
+    "zh": {
+      "contribution": "Lean 目标同时表达四可以达到，以及每个可达数都至多为四。五因子族否证了后一项。是否存在某个统一上界是另一个仍开放的问题。",
+      "credit": "Paul Erdős 与 Moshe Rosenfeld 在一九九七年的论文中给出四因子构造并提出最优性问题。二〇二六年七月，m-czech 用佩尔方程构造了窗口系数取三十一的五因子族。所引 ErdosLean 证明取系数四十，得到相同的否证。",
+      "motivation": "在平方根右侧取一个宽度为四次根固定正倍数的窗口。Erdős 与 Rosenfeld 找到了无穷多个在窗口内至少有四个因子的整数，由此提出四是否最优的问题。",
+      "statement": "若存在一个实常数 $C>0$，使无穷多个正整数 $n$ 在开区间 $(\\sqrt n,\\sqrt n+C\\sqrt[4]{n})$ 内各有至少 $K$ 个不同的正因子，就称非负整数 $K$ 可达。$4$ 是最大的可达整数吗？等价地，$4$ 是否可达，且每个可达的 $K$ 都满足 $K\\le 4$？",
+      "title": "平方根右侧四次根窗口内的最优因子数是四吗（Erdős 第 887 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-050118-008C-FourIsOptimalForDivisorsNearTheSquareRoot",
+  "review_scope": {
+    "boundary_cases": "若端点恰为整数，Ioo 排除该整数。若端点非整数，下端点向下取整、上端点向上取整后使用严格不等式，保留恰好相同的内部整数点。n 等于零时区间为空。",
+    "correspondence": {
+      "conclusion": "IsGreatest S 4 同时断言四属于可达集合 S，以及每个 S 的元素至多为四。固定的五因子无穷族给出五属于 S，足以否定第二项。",
+      "correspondence": "向下和向上取整把实数开区间准确转换为 Finset.Ioo。四次根对应非负实数底的四分之一次幂。允许 n 取零只影响一个候选见证，无穷性等价于仅计正整数。",
+      "definitions": "对给定自然数 K，某个固定正实数 C 使无穷多个 n 各有至少 K 个窗口内正因子时，K 可达。Lean 以受整除条件过滤的自然数开区间有限集的基数表达这个计数。",
+      "hypotheses": "系数 C 可以随 K 选择，其存在量词位于无穷多 n 之前。窗口的左右端点均严格，因子 d 在各自 n 的有限集合中计数。",
+      "reviewer": "site-review-3cL2-XSo8lC23z3UNrgxNkVUYXxUFFiRelgArOWavWI",
+      "scope": "准入对象是四的最优性子问。原文编号第 1 问的任意一致上界、编号第 2 问的阶乘最小因子差以及全局最优值的确定各有独立范围。五的可达性只给统一上界一个必要下限。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=6 https://www.erdosproblems.com/forum/thread/887#post-7374",
+      "source_statement": "1997 年期刊版第 4 节印本第 356 至 358 页。命题 4.2 给出无穷多个数的四组小因子差。命题 4.3 后作者问能否得到更多小因子差，并提出可能产生五个的构造。Erdős Problems 887 的背景段和固定 Formal Conjectures 变体把这个问题写为严格的单侧因子窗口中四是否最优。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=6 https://www.erdosproblems.com/887 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/887.lean#L65-L82"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。外部 Lean 证明的锁文件绑定到旧版 Formal Conjectures，旧版实际声明为肯定式。对应的代码许可证是 Apache License 2.0。本站核验依赖针对冻结目标的正式题仓 CI 及同次产物。https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/lake-manifest.json https://github.com/google-deepmind/formal-conjectures/blob/bdda9748e16d1df263db93d5241011fb399abfae/FormalConjectures/ErdosProblems/887.lean#L60-L68 https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/LICENSE",
+    "domains": "K 和窗口内候选因子 d 为自然数，C 为严格正的实数，n 在 Lean 中为自然数。严格下端点排除零因子，排除唯一的 n 等于零不会改变无穷性。",
+    "nonvacuity": "论文命题 4.2 的构造给出四的可达性。外部佩尔构造给出五的可达性，故四的最大性遭到实质性反例。https://www.impan.pl/shop/publication/transaction/download/product/109554?download.pdf#page=4 https://www.erdosproblems.com/forum/thread/887#post-7374",
+    "preparer": "site-publication-a0b2108f6b6a8db1baa4d1aec4d81675a1726481",
+    "reviewer": "site-review-3cL2-XSo8lC23z3UNrgxNkVUYXxUFFiRelgArOWavWI",
+    "source_sha256": "a59dff0054d36980b5204c9b0a84eb79343ddf22fd2687c58af38ddb9de0936b",
+    "target_digest": "09470d68716973b648857f33971478bbfa3f76f1fe30a80217d793791f54ca68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Moshe Rosenfeld"
+    ],
+    "locator": "Section 4, printed pages 356–358, Proposition 4.2 and the discussion after Proposition 4.3 on obtaining more than four small differences. See also the separate sharpness formulation in the Formal Conjectures variant rosenfeld_4.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Rosenfeld constructed infinitely many integers with four distinct positive small factor differences. In July 2026, m-czech gave a Pell family with five divisors in the strict window for the fixed coefficient 31. The linked Lean theorem establishes a five-divisor witness family with fixed coefficient 40, which refutes the assertion that four is greatest.",
+    "revision": "a0b2108f6b6a8db1baa4d1aec4d81675a1726481",
+    "sha256": "a59dff0054d36980b5204c9b0a84eb79343ddf22fd2687c58af38ddb9de0936b"
+  },
+  "source_digest": "a59dff0054d36980b5204c9b0a84eb79343ddf22fd2687c58af38ddb9de0936b",
+  "sources": {
+    "README.md": {
+      "sha256": "a59dff0054d36980b5204c9b0a84eb79343ddf22fd2687c58af38ddb9de0936b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nIsGreatest {K : ℕ | ∃ C : ℝ, 0 < C ∧\n  Infinite {n : ℕ | K ≤\n    ((Finset.Ioo\n      (Nat.floor (Real.sqrt (n : ℝ)))\n      (Nat.ceil (Real.sqrt (n : ℝ) + C * (n : ℝ) ^ ((1 : ℝ) / 4)))).filter\n      (fun d => d ∣ n)).card}} 4\n)\n",
+    "state": "preparing",
+    "target_digest": "09470d68716973b648857f33971478bbfa3f76f1fe30a80217d793791f54ca68"
+  },
+  "target_id": "proposition"
+}
